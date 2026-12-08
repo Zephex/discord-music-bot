@@ -1,0 +1,17 @@
+services:
+  lavalink:
+    image: ghcr.io/lavalink-devs/lavalink:4.2.2-alpine
+    container_name: lavalink
+    restart: unless-stopped
+    environment:
+      - JAVA_TOOL_OPTIONS=-Xmx1G
+      - LAVALINK_PASSWORD=${LAVALINK_PASSWORD:-youshallnotpass}
+      - SPOTIFY_CLIENT_ID=${SPOTIFY_CLIENT_ID:-}
+      - SPOTIFY_CLIENT_SECRET=${SPOTIFY_CLIENT_SECRET:-}
+    volumes:
+      - ./lavalink/application.yml:/opt/Lavalink/application.yml:ro
+      # Put soundy-plugin-<version>.jar here (Docker layout).
+      - ./lavalink/plugins:/opt/Lavalink/plugins
+    ports:
+      # Bind to localhost only so your music node is not exposed to the internet.
+      - "127.0.0.1:2333:2333"

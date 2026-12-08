@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bob Father Bot — Admin</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="login" class="login hidden">
+      <div class="login-card">
+        <div class="logo">🎵</div>
+        <h1>Bob Father Bot</h1>
+        <p>Admin panel</p>
+        <a class="button primary" href="/auth/login">Sign in with Discord</a>
+      </div>
+    </div>
+
+    <div id="app" class="hidden">
+      <header>
+        <div>
+          <h1>Bob Father Bot</h1>
+          <span class="muted">Admin panel</span>
+        </div>
+        <div class="user-area">
+          <span id="user-name"></span>
+          <a class="button ghost" href="/auth/logout">Sign out</a>
+        </div>
+      </header>
+
+      <main>
+        <div id="alert" class="alert hidden"></div>
+
+        <section>
+          <h2>Status</h2>
+          <div id="status-cards" class="cards"></div>
+        </section>
+
+        <section>
+          <h2>Players</h2>
+          <div id="guilds" class="guilds"></div>
+        </section>
+
+        <section class="split">
+          <div>
+            <h2>Logs</h2>
+            <div class="toolbar">
+              <select id="log-service">
+                <option value="bot">Bot</option>
+                <option value="lavalink">Lavalink</option>
+              </select>
+              <button id="refresh-logs">Refresh</button>
+            </div>
+            <pre id="logs" class="logs">Loading…</pre>
+          </div>
+          <div>
+            <h2>Services</h2>
+            <p class="muted">Restart the processes running this bot.</p>
+            <div class="toolbar">
+              <button data-restart="bot">Restart bot</button>
+              <button data-restart="lavalink">Restart Lavalink</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

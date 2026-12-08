@@ -1,0 +1,75 @@
+server:
+  port: 2333
+  address: 0.0.0.0
+
+lavalink:
+  plugins:
+    # YouTube playback/search (the built-in YouTube source is deprecated).
+    - dependency: "dev.lavalink.youtube:youtube-plugin:1.18.2"
+    # Spotify metadata + mirroring to a playable source.
+    - dependency: "com.github.topi314.lavasrc:lavasrc-plugin:4.8.3"
+
+  server:
+    password: ${LAVALINK_PASSWORD:youshallnotpass}
+    bufferDurationMs: 400
+    frameBufferDurationMs: 5000
+    playerUpdateInterval: 5
+    trackStuckThresholdMs: 10000
+    sources:
+      youtube: false       # handled by youtube-plugin instead
+      soundcloud: false    # built-in source can't parse SoundCloud's new AAC-HLS streams; Soundy plugin handles it
+      bandcamp: true
+      twitch: true
+      vimeo: true
+      http: false
+      local: false
+    youtubeSearchEnabled: false
+    soundcloudSearchEnabled: true
+
+plugins:
+  soundy:
+    enabled: true
+
+  youtube:
+    enabled: true
+    allowSearch: true
+    allowDirectVideoIds: true
+    allowDirectPlaylistIds: true
+    # Delegate signature deciphering to yt-cipher; youtube-plugin's built-in
+    # parser fails on some regional player scripts.
+    remoteCipher:
+      url: "https://cipher.kikkia.dev/"
+      userAgent: "BobFatherBot"
+    # Clients are tried in order. ANDROID_VR / MWEB are the most reliable
+    # unauthenticated streaming clients on datacenter IPs right now.
+    clients:
+      - "ANDROID_VR"
+      - "MWEB"
+      - "WEB"
+      - "WEBEMBEDDED"
+      - "IOS"
+      - "TVHTML5_SIMPLY"
+      - "ANDROID_MUSIC"
+
+  lavasrc:
+    # Spotify has no direct audio stream, so tracks are resolved to a
+    # playable YouTube track by ISRC first, then by title/artist.
+    providers:
+      - 'ytsearch:"%ISRC%"'
+      - "ytsearch:%QUERY%"
+    sources:
+      spotify: true
+      # Enable this if you want `ytmsearch:` (YouTube Music) searches.
+      youtube: false
+    spotify:
+      clientId: ${SPOTIFY_CLIENT_ID:}
+      clientSecret: ${SPOTIFY_CLIENT_SECRET:}
+      countryCode: "US"
+      playlistLoadLimit: 3
+      albumLoadLimit: 3
+      resolveArtistsInSearch: false
+
+logging:
+  level:
+    root: INFO
+    lavalink: INFO

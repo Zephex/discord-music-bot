@@ -1,0 +1,21 @@
+{
+  "name": "bob-father-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Discord music bot with YouTube, Spotify and SoundCloud support (discord.js + Lavalink)",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "admin": "node admin/server.js",
+    "register": "node scripts/register-commands.js",
+    "check": "node --check src/index.js && node --check src/commands.js && node --check src/music.js && node --check src/lavalink.js && node --check src/activity.js && node --check src/admin-api.js && node --check src/embeds.js && node --check src/config.js && node --check admin/server.js && node --check scripts/register-commands.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1",
+    "dotenv": "^18.0.10",
+    "lavalink-client": "^2.11.2"
+  }
+}
