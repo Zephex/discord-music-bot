@@ -5,7 +5,9 @@ server:
 lavalink:
   plugins:
     # YouTube playback/search (the built-in YouTube source is deprecated).
-    - dependency: "dev.lavalink.youtube:youtube-plugin:1.18.2"
+    - dependency: "dev.lavalink.youtube:youtube-plugin:7e11ffa8e378047f92cf6f61306be769d3bddb80"
+      repository: "https://maven.lavalink.dev/snapshots"
+      snapshot: true
     # Spotify metadata + mirroring to a playable source.
     - dependency: "com.github.topi314.lavasrc:lavasrc-plugin:4.8.3"
 
